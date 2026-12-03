@@ -82,7 +82,7 @@ export function mountWorkbench() {
     camDenied: ['The camera could not be opened here. Use the phone camera instead.', 'Kamera tidak dapat dibuka di sini. Pakai kamera ponsel.'],
     optional: ['Optional: height and weight (for body-surface percentage and donor area)', 'Opsional: tinggi dan berat badan (untuk persen luas tubuh dan luas donor)'],
     height: ['Height (cm)', 'Tinggi (cm)'], weight: ['Weight (kg)', 'Berat (kg)'],
-    optionalHelp: ['Leave blank if unknown. A photo that includes a ruler or an ID-1 card beside the wound gives a true scale.', 'Kosongkan bila tidak tahu. Foto dengan penggaris atau kartu ID-1 di samping luka memberi skala sebenarnya.'],
+    optionalHelp: ['Leave blank if unknown. An ID-1 card beside the wound lets the scale be read from the photo.', 'Kosongkan bila tidak tahu. Kartu ID-1 di samping luka membuat skala bisa dibaca dari foto.'],
   };
   const fillStatic = () => root.querySelectorAll<HTMLElement>('[data-k]').forEach((e) => (e.textContent = T(...S[e.dataset.k as string])));
   fillStatic();

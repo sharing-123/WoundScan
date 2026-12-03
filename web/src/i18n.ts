@@ -15,9 +15,9 @@ const id: Dict = {
   'rail.private': 'Privasi',
   'cue': 'Gulir',
 
-  'hero.h1': 'Luka diukur dari <em>satu foto</em>. Di perangkat Anda.',
+  'hero.h1': 'Luka diukur dari <em>satu foto</em>.',
   'hero.lead':
-    'WoundScan memisahkan luka dari kulit di sekitarnya, mengubah piksel menjadi sentimeter persegi, menghitung persen luas permukaan tubuh, lalu menyiapkan geometri rencana rekonstruksi. Foto tidak diunggah ke cloud.',
+    'WoundScan memisahkan luka dari kulit di sekitarnya, mengubah piksel menjadi sentimeter persegi, menghitung persen luas permukaan tubuh, lalu menyiapkan geometri rencana rekonstruksi. Di website publik, foto dikirim ke server untuk dianalisis.',
   'hero.cta1': 'Coba dengan foto sendiri',
   'hero.cta2': 'Lihat cara kerja',
   'hero.note': 'Alat riset. Belum divalidasi klinis secara prospektif.',
@@ -40,7 +40,7 @@ const id: Dict = {
 
   'measure.h': 'Piksel menjadi <em>sentimeter</em>.',
   'measure.p':
-    'Penggaris, kartu berukuran ID-1 (85,6 mm), atau jarak kamera memberi skala. Tanpa skala, WoundScan hanya melaporkan piksel, tidak pernah cm². Dengan skala, galat panjang 2 sampai 10 persen ikut dibawa ke luas.',
+    'Kartu berukuran ID-1 (85,6 mm) di dalam foto memberi skala. Tanpa kartu, WoundScan mengasumsikan jarak foto 30 cm, sehingga panjang bisa meleset sekitar 30 persen dan cm² hanya perkiraan. Panjang terpanjang yang sebenarnya bisa Anda ketik sendiri.',
   'measure.len': 'Panjang',
   'measure.wid': 'Lebar',
   'measure.area': 'Luas',
@@ -64,9 +64,9 @@ const id: Dict = {
   'body.leg': 'Tungkai 20%',
   'body.wound': 'Ulkus ini',
 
-  'priv.h': 'Foto tidak <em>ke mana-mana</em>.',
+  'priv.h': 'Ke mana <em>foto Anda</em> pergi.',
   'priv.p':
-    'Model ONNX berjalan di peranti Anda. Server hanya melayani 127.0.0.1, dan kasus tersimpan di satu berkas SQLite lokal dengan kode pseudonim, tanpa nama pasien.',
+    'Model ONNX berjalan di server yang menjalankan situs ini. Di website publik, foto dikirim lewat HTTPS ke server itu; jika dijalankan di komputer sendiri (127.0.0.1), foto tidak keluar dari komputer. Kasus yang Anda simpan berisi angka dan salinan kecil foto, dengan kode pseudonim. Jangan unggah foto yang bisa mengenali pasien.',
 
   'ev.h': 'Bukti, termasuk yang <em>tidak berhasil</em>.',
   'ev.lead':
@@ -88,7 +88,7 @@ const id: Dict = {
 
   'try.h': 'Coba di <em>foto Anda</em>.',
   'try.lead':
-    'Seluruh pemrosesan terjadi di komputer ini. Unggah satu foto: garis tepi, ukuran, jaringan, jenis luka, pilihan tutup primer, graft, atau flap, lengkap dengan gambar rencana dan tampilan 3D, terisi sendiri. Simpan sebagai kasus untuk melihat tren penyembuhan.',
+    'Foto dianalisis oleh server yang menjalankan situs ini. Unggah satu foto: garis tepi, ukuran, jaringan, jenis luka, pilihan tutup primer, graft, atau flap, lengkap dengan gambar rencana dan tampilan 3D, terisi sendiri. Simpan sebagai kasus untuk melihat tren penyembuhan.',
   'try.drop': 'Letakkan foto di sini, atau pilih berkas',
   'try.samples': 'Atau pakai foto contoh',
   'try.model': 'Model',
@@ -150,9 +150,9 @@ const en: Dict = {
   'rail.private': 'Privacy',
   'cue': 'Scroll',
 
-  'hero.h1': 'Measure a wound from <em>one photo</em>. On your own device.',
+  'hero.h1': 'Measure a wound from <em>one photo</em>.',
   'hero.lead':
-    'WoundScan separates the wound from surrounding skin, turns pixels into square centimetres, computes percent body surface area, and prepares the geometry of a reconstruction plan. Photos are never uploaded to a cloud.',
+    'WoundScan separates the wound from surrounding skin, turns pixels into square centimetres, computes percent body surface area, and prepares the geometry of a reconstruction plan. On the public website, the photo is sent to the server for analysis.',
   'hero.cta1': 'Try it with your own photo',
   'hero.cta2': 'See how it works',
   'hero.note': 'Research tool. Not prospectively validated in the clinic.',
@@ -175,7 +175,7 @@ const en: Dict = {
 
   'measure.h': 'Pixels become <em>centimetres</em>.',
   'measure.p':
-    'A ruler, an ID-1 card (85.6 mm) or the camera distance sets the scale. Without a scale WoundScan reports pixels only, never cm². With a scale, a 2 to 10 percent length error is carried into the area.',
+    'An ID-1 card (85.6 mm) in the photo sets the scale. Without a card WoundScan assumes the photo was taken from 30 cm, so lengths may be off by about 30 percent and cm² is only an estimate. You can type the true longest length yourself.',
   'measure.len': 'Length',
   'measure.wid': 'Width',
   'measure.area': 'Area',
@@ -199,9 +199,9 @@ const en: Dict = {
   'body.leg': 'Leg 20%',
   'body.wound': 'This ulcer',
 
-  'priv.h': 'The photo <em>goes nowhere</em>.',
+  'priv.h': 'Where <em>your photo</em> goes.',
   'priv.p':
-    'The ONNX model runs on your device. The server only listens on 127.0.0.1, and cases are stored in one local SQLite file under a pseudonymous code, with no patient name.',
+    'The ONNX model runs on the server behind this site. On the public website, the photo is sent to that server over HTTPS; when you run it on your own computer (127.0.0.1), the photo never leaves it. A case you save holds the numbers and a small copy of the photo under a pseudonymous code. Do not upload photos that could identify a patient.',
 
   'ev.h': 'Evidence, including what <em>does not work</em>.',
   'ev.lead':
@@ -223,7 +223,7 @@ const en: Dict = {
 
   'try.h': 'Try it on <em>your photo</em>.',
   'try.lead':
-    'All processing happens on this computer. Upload one photo and get the outline, size, tissue, wound type, the choice between primary closure, graft and flap, the plan drawn on your picture and a 3D view, all filled in for you. Save it as a case to see the healing trend.',
+    'The photo is analysed by the server running this site. Upload one photo and get the outline, size, tissue, wound type, the choice between primary closure, graft and flap, the plan drawn on your picture and a 3D view, all filled in for you. Save it as a case to see the healing trend.',
   'try.drop': 'Drop a photo here, or choose a file',
   'try.samples': 'Or use a sample photo',
   'try.model': 'Model',
