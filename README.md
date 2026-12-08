@@ -3,8 +3,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/OSF%20DOI-to%20be%20assigned-lightgrey?style=flat-square" alt="OSF DOI placeholder">
-  <img src="https://img.shields.io/badge/Zenodo%20DOI-to%20be%20assigned-lightgrey?style=flat-square" alt="Zenodo DOI placeholder">
+  <a href="https://doi.org/10.17605/OSF.IO/KV3SP"><img src="https://img.shields.io/badge/OSF-10.17605%2FOSF.IO%2FKV3SP-0b1b30?style=flat-square" alt="OSF DOI"></a>
+  <a href="https://doi.org/10.5281/zenodo.24412818"><img src="https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.24412818-0b1b30?style=flat-square" alt="Zenodo DOI"></a>
+  <a href="https://pypi.org/project/woundscan/"><img src="https://img.shields.io/pypi/v/woundscan?style=flat-square" alt="PyPI"></a>
   <img src="https://img.shields.io/badge/runs-offline%20in%20the%20browser-0b1b30?style=flat-square" alt="Runs offline in the browser">
   <img src="https://img.shields.io/badge/status-research%20prototype-0b1b30?style=flat-square" alt="Research prototype">
 </p>
@@ -15,7 +16,7 @@
 
 <p align="center">Muhammad Allam Rafi<sup>1</sup>, Cindy Rizky Afrilia<sup>2</sup><br><sup>1</sup>Faculty of Medicine, Universitas Indonesia, Jakarta, Indonesia<br><sup>2</sup>Faculty of Medicine, Universitas Kristen Krida Wacana, Jakarta, Indonesia</p>
 
-<p align="center">OSF DOI 10.17605/OSF.IO/XXXXX<br>Zenodo DOI 10.5281/zenodo.XXXXXXX</p>
+<p align="center">OSF DOI <a href="https://doi.org/10.17605/OSF.IO/KV3SP">10.17605/OSF.IO/KV3SP</a><br>Zenodo DOI <a href="https://doi.org/10.5281/zenodo.24412818">10.5281/zenodo.24412818</a><br>Demo: <a href="https://172-232-242-234.sslip.io/">https://172-232-242-234.sslip.io/</a></p>
 
 ## Abstract
 
@@ -115,7 +116,7 @@ python train/train.py refine
 python train/train.py round2 7
 ```
 
-Persistent identifiers for the protocol and the archived release will be added at the top of this page once the OSF project and the Zenodo record are created.
+Persistent identifiers for the protocol and the archived release are listed at the top of this page: OSF [10.17605/OSF.IO/KV3SP](https://doi.org/10.17605/OSF.IO/KV3SP) and Zenodo [10.5281/zenodo.24412818](https://doi.org/10.5281/zenodo.24412818).
 
 ## Data and licensing
 
@@ -128,8 +129,8 @@ The released weights were trained on WoundSeg, which is licensed CC BY NC 4.0, a
   author  = {Rafi, Muhammad Allam and Afrilia, Cindy Rizky},
   title   = {Calibrated Wound Segmentation and Reconstructive Surgical Planning from Clinical Photographs: A Bioinformatic and Deep Learning Study},
   year    = {2026},
-  doi     = {10.5281/zenodo.XXXXXXX},
-  note    = {OSF 10.17605/OSF.IO/XXXXX}
+  doi     = {10.5281/zenodo.24412818},
+  note    = {OSF 10.17605/OSF.IO/KV3SP}
 }
 ```
 
