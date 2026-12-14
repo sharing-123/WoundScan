@@ -11,6 +11,7 @@ import { paintAnnotated, paintMarking, paintResult, makeCanvas, tween, exportPla
 import type { AnnoOpts } from '../plan/draw';
 import { mountViewer, type Viewer } from '../plan/viewer3d';
 import { donorMap } from './donormap';
+import { printReport } from './report';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const T = (en: string, id: string) => (lang() === 'id' ? id : en);
@@ -306,7 +307,7 @@ export function mountWorkbench() {
     const modeTxt = P.plan.tech === 'biopsy' ? T('Biopsy first', 'Biopsi dulu') : P.decision.mode === 'graft' ? T('Skin graft', 'Cangkok kulit') : P.decision.mode === 'flap' ? T('Flap', 'Flap') : T('Debride first', 'Debridemen dulu');
     const techChips = TECHS.map((t) => `<button type="button" class="chip ${t === P.plan.tech ? 'on' : ''}" data-tech="${t}">${esc(pick(TECH_NAME[t]))}</button>`).join('');
     res.innerHTML = `
-      <div class="res-top"><button type="button" class="chip" id="again">${T('New photo', 'Foto baru')}</button></div>
+      <div class="res-top"><button type="button" class="chip" id="again">${T('New photo', 'Foto baru')}</button> <button type="button" class="chip" id="pdfReport">${T('Report (print / PDF)', 'Laporan (cetak / PDF)')}</button></div>
       ${headerHtml(c)}
       <div class="tabs" role="tablist">
         ${(['annot', 'plan', 'three', 'recs'] as Tab[]).map((k) => `<button role="tab" type="button" class="tab ${tab === k ? 'on' : ''}" data-tab="${k}" aria-selected="${tab === k}">${{ annot: T('Annotation', 'Anotasi'), plan: T('Surgical plan', 'Rencana operasi'), three: T('3D surgery', 'Operasi 3D'), recs: T('Recommendations', 'Rekomendasi') }[k]}</button>`).join('')}
@@ -431,6 +432,13 @@ export function mountWorkbench() {
       if (!bl) return;
       const u = URL.createObjectURL(bl), l = document.createElement('a'); l.href = u; l.download = `woundscan-plan-${view().plan.tech}.png`; l.click(); setTimeout(() => URL.revokeObjectURL(u), 2000);
     };
+    const pr = document.getElementById('pdfReport');
+    if (pr) pr.onclick = () => {
+      if (!st || !anno || !a) return;
+      const val = (id: string) => (document.getElementById(id) as HTMLInputElement | null)?.value.trim() ?? '';
+      printReport(view(), st, anno, { typeLabel: typeName(c.type), patient: val('pcode'), note: val('plabel'), approxPct: a.scale.source === 'assumed_distance' ? a.scale.uncertainty_percent : null, edited });
+    };
+
     if (editing) startEdit(); else paintAll(first);
     paintPlate();
     if (tab === 'three') openViewer();
